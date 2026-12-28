@@ -124,7 +124,7 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onAbout: () -> Unit, onG
                     note = stringResource(R.string.settings_reversals_note),
                 ) { state.reversals = it }
             }
-            item(key = "dark") {
+            if (DarkMode.ownSwitch(context)) item(key = "dark") {
                 SwitchRow(
                     stringResource(R.string.settings_dark),
                     DarkMode.on,
